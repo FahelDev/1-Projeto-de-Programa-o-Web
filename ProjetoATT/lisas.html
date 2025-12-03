@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/LogoXXLMindset.remove.png" type="image/x-icon">
+    <title>Lisas</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+
+            <!-- Pesquisa -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar produtos...">
+                <button onclick="searchProduct()"><i class="ri-search-line"></i></button>
+            </div>
+
+            <!-- Logo Centro -->
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/LogoXXLMindset.remove.png" alt="XXL Mindset">
+                </a>
+            </div>
+
+            <!-- Ações Direita -->
+            <div class="header-actions">
+                <a href="login.html"><i class="ri-user-line"></i></a>
+                <a href="carrinho.html"><i class="ri-shopping-cart-2-line"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="menu">
+        <ul>
+            <li><a href="oversized.html">Oversized</a></li>
+            <li><a href="lisas.html">Lisas</a></li>
+            <li><a href="personalizar.html">Personalizar</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="duvidas.html">Dúvidas</a></li>
+        </ul>
+    </nav>
+
+    <!-- Banner -->
+    <section class="banner">
+        <img src="images/banner2.png" alt="Coleção XXL Mindset">
+    </section>
+
+    <!-- MAIN -->
+    <main>
+        <h2 class="titulo-secao">T-shirts Disponíveis</h2>
+
+        <section class="produtos">
+
+            <article class="produto">
+                <img src="images2.0/preta_lisa.png" alt="Camiseta Preta">
+                <h3>Camiseta Lisa Oversized Preta</h3>
+                <p> Queda perfeita.</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+
+            <article class="produto">
+                <img src="images2.0/camiseta_lisa_nozes-removebg-preview.png" alt="Camiseta Nozes">
+                <h3>Camiseta Lisa Oversized Nozes</h3>
+                <p> Estampa exclusiva XXL Mindset.</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+
+            <article class="produto">
+                <img src="images2.0/red_lisa_2_-removebg-preview.png" alt="">
+                <h3>Camiseta Lisa Oversized Vemelha</h3>
+                <p>Conforto e estilo sem esforço.</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+
+            <article class="produto">
+                <img src="images2.0/azul_lisa-removebg-preview.png" alt="">
+                <h3>Camiseta Lisa Oversized Azul</h3>
+                <p>Minimalista e marcante.</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+
+            <article class="produto">
+                <img src="images2.0/vinho_lisa-removebg-preview.png" alt="">
+                <h3>Camiseta Lisa Oversized Vinho</h3>
+                <p>Arte urbana exclusiva.</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+
+            <article class="produto">
+                <img src="images2.0/verde_lisa-removebg-preview (1).png" alt="">
+                <h3>Camiseta Lisa Oversized Verde</h3>
+                <p>Estilo é mentalidade.</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+
+            <article class="produto">
+                <img src="images2.0/marinho_lisa-removebg-preview.png" alt="PowerLift">
+                <h3>Camiseta Lisa Oversized Azul Marinho</h3>
+                <p>A maré muda pra quem não desiste.</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+
+            <article class="produto">
+                <img src="images2.0/branca lisa.png" alt="IronBreakers">
+                <h3>Camiseta Lisa Oversized Branca</h3>
+                <p>O basico que combina com tudo</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+
+            <article class="produto">
+                <img src="images2.0/chumbo_lisa-removebg-preview.png" alt="">
+                <h3>Camiseta Lisa Oversized Marrom</h3>
+                <p> Estilo, alegria e pagode.</p>
+                <p class="preco">R$ 109,70</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+        </section>
+    </main>
+
+<!--CARRINHO LOCAL-->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const STORAGE_KEY = "xxl_cart";
+    const botoes = document.querySelectorAll(".btn-add");
+
+    botoes.forEach(botao => {
+        botao.addEventListener("click", () => {
+            const produtoEl = botao.closest(".produto");
+            const nome = produtoEl.querySelector("h3").textContent;
+            const precoTexto = produtoEl.querySelector(".preco").textContent.replace("R$", "").replace(",", ".").trim();
+            const preco = parseFloat(precoTexto);
+            const imagem = produtoEl.querySelector("img").getAttribute("src");
+
+            const produto = { nome, preco, imagem, quantidade: 1 };
+
+            let carrinho = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            const existente = carrinho.find(p => p.nome === nome);
+
+            if (existente) {
+                existente.quantidade += 1;
+            } else {
+                carrinho.push(produto);
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(carrinho));
+            alert(`${nome} foi adicionado ao carrinho!`);
+        });
+    });
+});
+</script>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="duvidas.html">Dúvidas frequentes</a>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Trocas e Devoluções</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <p>Email: suporte@xxlmindset.com</p>
+                <p>WhatsApp: (11) 90000-0000</p>
+                <p>Seg - Sex: 09h às 18h</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Redes Sociais</h4>
+                <div class="social">
+                    <a href="#"><i class="ri-instagram-line"></i></a>
+                    <a href="#"><i class="ri-tiktok-line"></i></a>
+                    <a href="#"><i class="ri-facebook-circle-line"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="copy">&copy; 2025 XXL Mindset. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="images/LogoXXLMindset.remove.png" type="image/x-icon">
+  <title>Checkout - XXL Mindset</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <img src="images/LogoXXLMindset.remove.png" alt="XXL Mindset">
+      </a>
+      <h2>Finalizar Compra</h2>
+      <a href="carrinho.html" class="back-cart"><i class="ri-arrow-left-line"></i> Voltar ao carrinho</a>
+    </div>
+  </header>
+
+  <main class="checkout-container">
+    <section class="checkout-form">
+      <h3>Informações de Entrega</h3>
+      <form id="checkoutForm">
+        <label>Nome completo</label>
+        <input type="text" required placeholder="Seu nome completo">
+
+        <label>Email</label>
+        <input type="email" required placeholder="seuemail@exemplo.com">
+
+        <label>Telefone</label>
+        <input type="tel" required placeholder="(11) 99999-9999">
+
+        <label>Endereço</label>
+        <input type="text" required placeholder="Rua, número, complemento">
+
+        <div class="form-row">
+          <div>
+            <label>Cidade</label>
+            <input type="text" required>
+          </div>
+          <div>
+            <label>CEP</label>
+            <input type="text" required placeholder="00000-000">
+          </div>
+        </div>
+
+        <h3>Forma de Pagamento</h3>
+        <div class="payment-options">
+          <label><input type="radio" name="pagamento" required> Cartão de Crédito</label>
+          <label><input type="radio" name="pagamento"> PIX</label>
+          <label><input type="radio" name="pagamento"> Boleto</label>
+        </div>
+
+        <div class="card-info">
+          <label>Número do Cartão</label>
+          <input type="text" placeholder="0000 0000 0000 0000">
+          <div class="form-row">
+            <div>
+              <label>Validade</label>
+              <input type="text" placeholder="MM/AA">
+            </div>
+            <div>
+              <label>CVV</label>
+              <input type="text" placeholder="000">
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <aside class="checkout-summary">
+      <h3>Resumo da Compra</h3>
+      <ul id="checkout-list"></ul>
+      <div class="checkout-total">
+        <strong>Total:</strong> R$ <span id="checkout-total">0,00</span>
+      </div>
+      <button id="btnFinalizar" class="btn-finalizar">Finalizar Compra</button>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 XXL Mindset. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const STORAGE_KEY = "xxl_cart";
+      const listaEl = document.getElementById("checkout-list");
+      const totalEl = document.getElementById("checkout-total");
+      const btnFinalizar = document.getElementById("btnFinalizar");
+
+      function formatBR(value) {
+        return value.toFixed(2).replace(".", ",");
+      }
+
+      function getCart() {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      }
+
+      const cart = getCart();
+      let total = 0;
+      listaEl.innerHTML = "";
+
+      if (!cart.length) {
+        listaEl.innerHTML = "<li>Seu carrinho está vazio.</li>";
+      } else {
+        cart.forEach(item => {
+          const subtotal = (item.preco * item.quantidade).toFixed(2);
+          total += Number(subtotal);
+          const li = document.createElement("li");
+          li.innerHTML = `
+            <div class="item-info">
+              <img src="${item.imagem}" alt="${item.nome}">
+              <div>
+                <strong>${item.nome}</strong>
+                ${item.tamanho ? `<p>Tamanho: ${item.tamanho}</p>` : ""}
+                <p>Qtd: ${item.quantidade}</p>
+              </div>
+            </div>
+            <span>R$ ${formatBR(item.preco * item.quantidade)}</span>
+          `;
+          listaEl.appendChild(li);
+        });
+      }
+
+      totalEl.textContent = formatBR(total);
+
+      btnFinalizar.addEventListener("click", () => {
+        alert("Compra finalizada com sucesso! Obrigado por escolher a XXL Mindset 🖤");
+        localStorage.removeItem(STORAGE_KEY);
+        window.location.href = "index.html";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+/* ========================= */
+/*   VARIÁVEIS DA PALETA     */
+/* ========================= */
+
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --primary: #111111;
+  --gray: #b0b0b0;
+}
+
+/* ========================= */
+/*        RESET & BASE        */
+/* ========================= */
+
+#no-results p {
+  background: #fff7; /* leve fundo */
+  padding: 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+#no-results button {
+  margin-left: 8px;
+  padding: 6px 10px;
+  border: none;
+  background: #229ad5;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#no-results button:hover { opacity: 0.9; }
+
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ========================= */
+/*          HEADER            */
+/* ========================= */
+
+.header {
+  width: 100%;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid #eee;
+  background: var(--bg);
+}
+
+.header-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-box {
+  display: flex;
+  gap: 8px;
+}
+
+.search-box input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+.search-box button {
+  background: var(--text);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.logo img {
+  height: 55px;
+  display: block;
+}
+
+.header-actions a {
+  font-size: 24px;
+  color: var(--text);
+  margin-left: 20px;
+}
+
+/* ========================= */
+/*           MENU             */
+/* ========================= */
+
+.menu {
+  background: var(--text);
+}
+
+.menu ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+.menu a {
+  color: white;
+  padding: 14px 30px;
+  display: block;
+  font-weight: 400;
+  transition: 0.3s;
+}
+
+.menu a:hover,
+.menu .active {
+  background: #222;
+}
+
+/* ========================= */
+/*           BANNER           */
+/* ========================= */
+
+.banner {
+  width: 100%;
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  display: block;
+}
+
+/* ========================= */
+/*      GRADE DE PRODUTOS     */
+/* ========================= */
+
+.produtos {
+  width: 100%;
+  max-width: 1300px;
+  margin: 50px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 35px;
+}
+
+/* CARD DO PRODUTO */
+.produto {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  text-align: center;
+  padding-bottom: 20px;
+  transition: transform .3s ease, box-shadow .3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.produto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+}
+
+.produto img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.produto h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 15px 10px 5px;
+}
+
+.produto p {
+  font-size: 14px;
+  font-weight: 300;
+  color: #555;
+  margin: 0 12px 8px;
+}
+
+.produto .preco {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0 15px;
+}
+
+/* Botão */
+.btn-add {
+  background: #111;
+  color: #fff;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .3s ease;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.btn-add:hover {
+  background: #333;
+}
+
+/* ========================= */
+/*       PÁGINA SOBRE         */
+/* ========================= */
+
+.sobre-hero {
+  text-align: center;
+  padding: 120px 20px 80px;
+}
+
+.sobre-hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.sobre-hero p {
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: .7;
+}
+
+.sobre-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 30px;
+}
+
+.duvidas-container {
+  max-width: 100%;
+  text-align: center;
+
+}
+
+.duvidas-titulo{
+
+  padding: 60px;
+
+}
+
+/* História */
+.sobre-historia {
+  margin: 100px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.historia-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.historia-imagem img {
+  width: 420px;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.historia-texto {
+  max-width: 550px;
+}
+
+.historia-texto h2 {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.historia-texto p {
+  margin-bottom: 18px;
+  opacity: 0.85;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .historia-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .historia-imagem img {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .historia-texto {
+    max-width: 100%;
+  }
+}
+/* Fundadores */
+.fundadores {
+  margin-top: 100px;
+  margin-bottom: 120px;
+}
+
+.fundadores h2 {
+  text-align: center;
+  margin-bottom: 60px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.fundadores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 35px;
+}
+
+.fundador-card {
+  background: #f8f8f8;
+  border-radius: 14px;
+  text-align: center;
+  padding: 28px;
+  border: 1px solid #e5e5e5;
+  transition: .3s ease;
+}
+
+.fundador-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+}
+
+.fundador-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.fundador-card h3 {
+  font-size: 19px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.fundador-card p {
+  font-size: 14px;
+  opacity: .75;
+}
+
+.fundador-card .bio {
+  margin-top: 6px;
+  opacity: .9;
+}
+
+/* ========================= */
+/*           FOOTER           */
+/* ========================= */
+
+.footer {
+  background: var(--text);
+  color: white;
+  padding: 50px 40px;
+  margin-top: 80px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-col h4 {
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.footer-col a,
+.footer p {
+  color: white;
+  display: block;
+  margin-bottom: 6px;
+  opacity: 0.8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-col a:hover {
+  opacity: 1;
+}
+
+.social a {
+  font-size: 24px;
+  margin-right: 15px;
+  color: white;
+}
+
+.copy {
+  text-align: center;
+  margin-top: 35px;
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+/* ========================= */
+/*        L O G I N          */
+/* ========================= */
+
+/* LOGIN */
+.auth-container {
+  max-width: 420px;
+  margin: 100px auto;
+  padding: 0 20px;
+}
+
+.auth-box {
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 40px 35px;
+  border: 1px solid #e5e5e5;
+  text-align: center;
+}
+
+.auth-box h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.auth-box .btn-add {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.forgot {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  opacity: .75;
+  text-decoration: none;
+}
+
+.forgot:hover {
+  opacity: 1;
+}
+
+.register-text {
+  margin-top: 20px;
+  font-size: 14px;
+  opacity: .8;
+}
+
+.register-text a {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #000;
+}

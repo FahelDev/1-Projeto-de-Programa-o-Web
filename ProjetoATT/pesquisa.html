@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados da Pesquisa | XXL Mindset</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-container">
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Buscar produtos...">
+            <button onclick="searchProduct()"><i class="ri-search-line"></i></button>
+        </div>
+
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/LogoXXLMindset.remove.png" alt="XXL Mindset">
+            </a>
+        </div>
+
+        <div class="header-actions">
+            <a href="login.html"><i class="ri-user-line"></i></a>
+            <a href="carrinho.html"><i class="ri-shopping-cart-2-line"></i></a>
+        </div>
+
+    </div>
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="oversized.html">Oversized</a></li>
+        <li><a href="lisas.html">Lisas</a></li>
+        <li><a href="personalizar.html">Personalizar</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="duvidas.html">Dúvidas</a></li>
+    </ul>
+</nav>
+
+<main class="pesquisa-container">
+    <h2 class="titulo-secao">Resultados da Pesquisa</h2>
+    <p id="termo" style="margin-bottom:20px; font-size:18px;"></p>
+
+    <section id="resultados" class="produtos"></section>
+</main>
+
+<script>
+// 🔍 Função de redirecionar busca
+function searchProduct() {
+    const query = document.getElementById("searchInput").value.trim();
+    if (query === "") return;
+
+    window.location.href = `pesquisa.html?query=${encodeURIComponent(query)}`;
+}
+
+// 🔍 ENTER ativa busca
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("searchInput").addEventListener("keypress", e => {
+        if (e.key === "Enter") searchProduct();
+    });
+});
+
+// 🛒 TODOS OS PRODUTOS DO SEU SITE
+const produtos = [
+    // ---------- OVERSIZED ORIGINAIS ----------
+    { nome: "Camiseta Oversized Underground", img: "images/GymStudio.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Branca - BodyBuilder", img: "images/BodyBuilder.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Nozes - BodyBuilder", img: "images/Power Ballads (1).png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Marrom - BodyBuilder", img: "images/POwerMarrom.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Verde - Old School BodyBuilder", img: "images/PowerVERDE.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Vinho - BodyBuilder", img: "images/VinhoRaio.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Preta - Time Jorlan", img: "images/PowerJorlan.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Vermelha - BodyBuilder", img: "images/VerMELHAxxl.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Marrom - BodyBuilder", img: "images/MarromIron.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Oversized Azul Oceno - Ninja Gym", img: "images/AzulNinja.png", preco: "R$ 109,70" },
+
+    // ---------- SEGUNDA LISTA ----------
+    { nome: "Camiseta Oversized Verde – Star5", img: "images/Star5.png", preco: "R$ 149,90" },
+    { nome: "Camiseta Oversized Preta – Cherry", img: "images/Cherry.png", preco: "R$ 89,90" },
+    { nome: "Camiseta Oversized – Labubu Bombado", img: "images/LabubuBombado.png", preco: "R$ 129,90" },
+    { nome: "Camiseta Oversized Preta – KingLeon", img: "images/KingLeon.png", preco: "R$ 139,90" },
+    { nome: "Camiseta Oversized Branca – Chinese Octapus", img: "images/PolvoChines.png", preco: "R$ 94,90" },
+    { nome: "Camiseta Oversized Branca – Hustle", img: "images/Hustle.png", preco: "R$ 149,90" },
+    { nome: "Camiseta Oversized Preta - PowerRangers Red", img: "images/PowerRangersRed.png", preco: "R$ 89,90" },
+    { nome: "Camiseta Oversized Branca – Olympia Zeus", img: "images/OlympiaZeus.png", preco: "R$ 129,90" },
+
+    // ---------- CAMISETAS LISAS ----------
+    { nome: "Camiseta Lisa Oversized Preta", img: "images2.0/preta_lisa.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Lisa Oversized Nozes", img: "images2.0/camiseta_lisa_nozes-removebg-preview.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Lisa Oversized Vermelha", img: "images2.0/red_lisa_2_-removebg-preview.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Lisa Oversized Azul", img: "images2.0/azul_lisa-removebg-preview.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Lisa Oversized Vinho", img: "images2.0/vinho_lisa-removebg-preview.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Lisa Oversized Verde", img: "images2.0/verde_lisa-removebg-preview (1).png", preco: "R$ 109,70" },
+    { nome: "Camiseta Lisa Oversized Azul Marinho", img: "images2.0/marinho_lisa-removebg-preview.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Lisa Oversized Branca", img: "images2.0/branca lisa.png", preco: "R$ 109,70" },
+    { nome: "Camiseta Lisa Oversized Marrom", img: "images2.0/chumbo_lisa-removebg-preview.png", preco: "R$ 109,70" }
+];
+
+// 🔍 Mostrar termo pesquisado
+const params = new URLSearchParams(window.location.search);
+const query = params.get("query")?.toLowerCase() || "";
+document.getElementById("termo").textContent = `Buscando por: "${query}"`;
+
+// 📌 FILTRAR PRODUTOS
+const resultados = produtos.filter(p =>
+    p.nome.toLowerCase().includes(query)
+);
+
+// 📌 EXIBIÇÃO DOS RESULTADOS
+const container = document.getElementById("resultados");
+
+if (resultados.length === 0) {
+    container.innerHTML = "<p>Nenhum produto encontrado.</p>";
+} else {
+    resultados.forEach(prod => {
+        container.innerHTML += `
+            <article class="produto">
+                <img src="${prod.img}" alt="${prod.nome}">
+                <h3>${prod.nome}</h3>
+                <p class="preco">${prod.preco}</p>
+                <button class="btn-add">Adicionar ao Carrinho</button>
+            </article>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
